@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kas & DP Jaket — Target Rp 100.000</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream-bg: #f6f1e7;
+      --cream-surface: #fffdf9;
+      --cream-deep: #ece3d2;
+      --cream-border: #dfd3be;
+      --ink: #231f1a;
+      --ink-muted: #6e6559;
+      --accent: #8c4a27;
+      --accent-soft: #f5e6dc;
+      --ok-bg: #e7efe8;
+      --ok-ink: #265334;
+      --warn-bg: #f7ebd7;
+      --warn-ink: #8a5216;
+      --out-bg: #f8e3df;
+      --out-ink: #8f2d22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--cream-surface);
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--cream-deep);
+      border: 1px solid var(--cream-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .admin-link {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #e6cbb9;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .admin-link:hover {
+      background: #ebd3c4;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .kpi-box {
+      background: var(--cream-surface);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .kpi-num.accent {
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Switcher */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 18px;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--cream-deep);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--cream-border);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--cream-surface);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--cream-border);
+      background: var(--cream-surface);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffdf9;
+    }
+
+    .search-box {
+      background: var(--cream-surface);
+      border: 1px solid var(--cream-border);
+      color: var(--ink);
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Member Cards Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .m-card {
+      background: var(--cream-surface);
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .m-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbbba0;
+    }
+
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .m-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .m-kelas {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cream-deep);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .m-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .st-lunas {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .st-cicil {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .st-belum {
+      background: var(--cream-deep);
+      color: var(--ink-muted);
+    }
+
+    .m-amount-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+    }
+
+    .m-paid {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .m-rem {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: var(--cream-deep);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.full {
+      background: var(--ok-ink);
+    }
+
+    /* Transaction Feed */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      background: var(--cream-surface);
+      border: 1px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tx-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tx-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .tx-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tx-tag.masuk {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .tx-tag.keluar {
+      background: var(--out-bg);
+      color: var(--out-ink);
+    }
+
+    .tx-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .tx-nominal {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .tx-nominal.masuk {
+      color: var(--ok-ink);
+    }
+
+    .tx-nominal.keluar {
+      color: var(--out-ink);
+    }
+
+    .nota-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .nota-link:hover {
+      background: #ebd3c4;
+    }
+
+    .empty-box {
+      background: var(--cream-surface);
+      border: 1px dashed var(--cream-border);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 40px auto 0;
+      padding: 0 20px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .tx-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tx-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">Dana Jaket & Kas • Target Rp 100.000 / Anak</div>
+        <h1>Transparansi Setoran Jaket</h1>
+        <p class="subtitle">Pantau progres Rp 100.000 tiap anggota dan riwayat keluar-masuk dana.</p>
+      </div>
+      <div class="top-right">
+        <div class="sync-tag" id="syncBadge">Memori Lokal</div>
+        <a href="admin.html" class="admin-link">Panel Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Total Terkumpul</div>
+        <div class="kpi-num accent" id="kpiTerkumpul">Rp 0</div>
+        <div class="kpi-sub" id="kpiTargetInfo">Target 50 anak: Rp 5.000.000</div>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi-label">Sisa Kas Tersedia</div>
+        <div class="kpi-num" id="kpiSaldo">Rp 0</div>
+        <div class="kpi-sub" id="kpiTerpakai">Terpakai: Rp 0</div>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi-label">Lunas Rp 100.000</div>
+        <div class="kpi-num" id="kpiLunas">0 / 50</div>
+        <div class="kpi-sub" id="kpiCicilInfo">Nyicil: 0 • Belum: 50</div>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi-label">Kekurangan Setoran</div>
+        <div class="kpi-num" id="kpiKurang">Rp 0</div>
+        <div class="kpi-sub">Akumulasi sisa target jaket</div>
+      </div>
+    </section>
+
+    <div class="nav-row">
+      <div class="seg-tabs">
+        <button class="seg-btn active" onclick="switchView('jaket', this)">Progres Jaket (100k)</button>
+        <button class="seg-btn" onclick="switchView('riwayat', this)">Riwayat Transaksi</button>
+      </div>
+
+      <div class="toolbar" id="jaketToolbar">
+        <button class="pill-btn active" onclick="setKelas('SEMUA', this)">Semua</button>
+        <button class="pill-btn" onclick="setKelas('9A', this)">9A</button>
+        <button class="pill-btn" onclick="setKelas('9B', this)">9B</button>
+        <button class="pill-btn" onclick="setStatus('LUNAS', this)">Lunas</button>
+        <button class="pill-btn" onclick="setStatus('BELUM', this)">Belum Lunas</button>
+        <input type="text" id="searchJaket" class="search-box" placeholder="Cari nama..." oninput="renderJaket()" />
+      </div>
+
+      <div class="toolbar" id="riwayatToolbar" style="display: none;">
+        <button class="pill-btn active" onclick="setTxJenis('SEMUA', this)">Semua</button>
+        <button class="pill-btn" onclick="setTxJenis('Pemasukan', this)">Masuk</button>
+        <button class="pill-btn" onclick="setTxJenis('Pengeluaran', this)">Keluar</button>
+        <input type="text" id="searchTx" class="search-box" placeholder="Cari nama atau catatan..." oninput="renderRiwayat()" />
+      </div>
+    </div>
+
+    <section id="view-jaket" class="view-panel active">
+      <div class="member-grid" id="memberGrid"></div>
+    </section>
+
+    <section id="view-riwayat" class="view-panel">
+      <div class="tx-list" id="txList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Target wajib per anggota: Rp 100.000 (jaket / DP jaket).</span>
+    <span>Data dibaca langsung dari memori lokal browser.</span>
+  </footer>
+
+  <script>
+    const TARGET_PER_ANAK = 100000;
+    const STORAGE_KEY = "kas_jaket_transaksi_v1";
+
+    const ANGGOTA_9A = [
+      "Fatiha", "Aila", "Azam", "Hafizh", "Afiq",
+      "Azka", "Haqi", "Syahid", "Salman", "Reza",
+      "Rani", "Lintang", "Cynthia", "Ariana", "Adel",
+      "Barikha", "Nizam", "Wildan", "Sunan", "Zidan",
+      "Falik", "Javier", "Ciput", "Rendra", "Toni"
+    ];
+
+    const ANGGOTA_9B = [
+      "Aida", "Tikah", "Aqil", "Alif", "Alex",
+      "Mikel", "Fahri", "Daud", "Derlan", "Asrofi",
+      "Fatih", "Gani", "Nisa", "Nita", "Ocha",
+      "Rafa", "Riski", "Rozi", "Sella", "Tia",
+      "Zzainal", "Ziyo", "Ozan", "Dana", "Akbar"
+    ];
+
+    const ANGGOTA = [
+      ...ANGGOTA_9A.map(nama => ({ nama, kelas: "9A" })),
+      ...ANGGOTA_9B.map(nama => ({ nama, kelas: "9B" }))
+    ];
+
+    let transaksi = [];
+    let kelasFilter = "SEMUA";
+    let statusFilter = "SEMUA";
+    let txFilter = "SEMUA";
+
+    function bacaMemori() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw !== null) return JSON.parse(raw);
+      } catch (e) {}
+      const awal = [
+        { id: "tx-1", tanggal: "2026-12-02", jenis: "Pemasukan", nama: "Azam", kelas: "9A", keterangan: "DP Jaket — Azam (9A)", nominal: 100000, bukti: "" },
+        { id: "tx-2", tanggal: "2026-12-03", jenis: "Pemasukan", nama: "Aila", kelas: "9A", keterangan: "Cicilan 1 Jaket — Aila (9A)", nominal: 50000, bukti: "" },
+        { id: "tx-3", tanggal: "2026-12-05", jenis: "Pengeluaran", nama: "", kelas: "", keterangan: "Uang muka konveksi / sampel kain", nominal: 75000, bukti: "" }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(awal));
+      return awal;
+    }
+
+    function rupiah(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function tglIndo(raw) {
+      if (!raw) return "-";
+      const d = new Date(raw);
+      if (isNaN(d)) return raw;
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function switchView(name, btn) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+
+      document.getElementById("jaketToolbar").style.display = name === "jaket" ? "flex" : "none";
+      document.getElementById("riwayatToolbar").style.display = name === "riwayat" ? "flex" : "none";
+    }
+
+    function setKelas(k, btn) {
+      kelasFilter = k;
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => {
+        if (["Semua", "9A", "9B"].includes(b.textContent.trim())) b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      renderJaket();
+    }
+
+    function setStatus(st, btn) {
+      statusFilter = statusFilter === st ? "SEMUA" : st;
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => {
+        if (["Lunas", "Belum Lunas"].includes(b.textContent.trim())) b.classList.remove("active");
+      });
+      if (statusFilter !== "SEMUA") btn.classList.add("active");
+      renderJaket();
+    }
+
+    function setTxJenis(j, btn) {
+      txFilter = j;
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRiwayat();
+    }
+
+    function hitungSetoranAnak(nama) {
+      const target = nama.toLowerCase();
+      return transaksi
+        .filter(t => {
+          if (t.jenis !== "Pemasukan") return false;
+          const n = (t.nama || "").toLowerCase().trim();
+          const k = (t.keterangan || "").toLowerCase();
+          return n === target || k.includes(target);
+        })
+        .reduce((acc, t) => acc + (Number(t.nominal) || 0), 0);
+    }
+
+    function updateKPI() {
+      let totalMasuk = 0;
+      let totalKeluar = 0;
+      transaksi.forEach(t => {
+        const nom = Number(t.nominal) || 0;
+        if (t.jenis === "Pemasukan") totalMasuk += nom;
+        if (t.jenis === "Pengeluaran") totalKeluar += nom;
+      });
+
+      const saldo = totalMasuk - totalKeluar;
+      const totalTarget = ANGGOTA.length * TARGET_PER_ANAK;
+
+      let lunasCount = 0;
+      let cicilCount = 0;
+      let belumCount = 0;
+      let totalKekurangan = 0;
+
+      ANGGOTA.forEach(a => {
+        const setor = hitungSetoranAnak(a.nama);
+        const kurang = Math.max(0, TARGET_PER_ANAK - setor);
+        totalKekurangan += kurang;
+
+        if (setor >= TARGET_PER_ANAK) lunasCount++;
+        else if (setor > 0) cicilCount++;
+        else belumCount++;
+      });
+
+      document.getElementById("kpiTerkumpul").textContent = rupiah(totalMasuk);
+      document.getElementById("kpiTargetInfo").textContent = `Target ${ANGGOTA.length} anak: ${rupiah(totalTarget)}`;
+      document.getElementById("kpiSaldo").textContent = rupiah(saldo);
+      document.getElementById("kpiTerpakai").textContent = `Terpakai: ${rupiah(totalKeluar)}`;
+      document.getElementById("kpiLunas").textContent = `${lunasCount} / ${ANGGOTA.length}`;
+      document.getElementById("kpiCicilInfo").textContent = `Nyicil: ${cicilCount} • Belum: ${belumCount}`;
+      document.getElementById("kpiKurang").textContent = rupiah(totalKekurangan);
+    }
+
+    function renderJaket() {
+      const grid = document.getElementById("memberGrid");
+      const q = document.getElementById("searchJaket").value.toLowerCase().trim();
+
+      const list = ANGGOTA.map(a => {
+        const setor = hitungSetoranAnak(a.nama);
+        const sisa = Math.max(0, TARGET_PER_ANAK - setor);
+        const pct = Math.min(100, Math.round((setor / TARGET_PER_ANAK) * 100));
+        let state = "BELUM";
+        if (setor >= TARGET_PER_ANAK) state = "LUNAS";
+        else if (setor > 0) state = "CICIL";
+        return { ...a, setor, sisa, pct, state };
+      }).filter(item => {
+        const matchKelas = kelasFilter === "SEMUA" || item.kelas === kelasFilter;
+        const matchStatus =
+          statusFilter === "SEMUA" ||
+          (statusFilter === "LUNAS" && item.state === "LUNAS") ||
+          (statusFilter === "BELUM" && item.state !== "LUNAS");
+        const matchSearch = item.nama.toLowerCase().includes(q) || item.kelas.toLowerCase().includes(q);
+        return matchKelas && matchStatus && matchSearch;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Tidak ada nama yang cocok dengan filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        let badgeClass = "st-belum";
+        let badgeLabel = "Belum Setor";
+        if (item.state === "LUNAS") {
+          badgeClass = "st-lunas";
+          badgeLabel = "Lunas 100k";
+        } else if (item.state === "CICIL") {
+          badgeClass = "st-cicil";
+          badgeLabel = "Nyicil";
+        }
+
+        const rightText = item.sisa === 0 ? "Tercapai" : `Kurang ${rupiah(item.sisa)}`;
+
+        return `
+          <article class="m-card">
+            <div class="m-top">
+              <div>
+                <div class="m-name">${item.nama}</div>
+                <span class="m-status ${badgeClass}" style="margin-top: 6px;">${badgeLabel}</span>
+              </div>
+              <span class="m-kelas">${item.kelas}</span>
+            </div>
+
+            <div>
+              <div class="m-amount-row" style="margin-bottom: 6px;">
+                <span class="m-paid">${rupiah(item.setor)}</span>
+                <span class="m-rem">${rightText}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${item.pct >= 100 ? "full" : ""}" style="width: ${item.pct}%;"></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderRiwayat() {
+      const container = document.getElementById("txList");
+      const q = document.getElementById("searchTx").value.toLowerCase().trim();
+
+      const items = transaksi.filter(t => {
+        const matchJenis = txFilter === "SEMUA" || t.jenis === txFilter;
+        const text = `${t.keterangan || ""} ${t.nama || ""} ${t.tanggal || ""}`.toLowerCase();
+        return matchJenis && text.includes(q);
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-box">Belum ada transaksi yang ditampilkan.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(t => {
+        const isMasuk = t.jenis === "Pemasukan";
+        const tagClass = isMasuk ? "masuk" : "keluar";
+        const sign = isMasuk ? "+" : "-";
+        const tagText = isMasuk ? "Uang Masuk" : "Uang Keluar";
+        const notaBtn = t.bukti
+          ? `<a href="${t.bukti}" target="_blank" rel="noopener" class="nota-link">Bukti</a>`
+          : "";
+
+        return `
+          <div class="tx-item">
+            <div class="tx-left">
+              <div class="tx-meta">
+                <span class="tx-tag ${tagClass}">${tagText}</span>
+                <span>${tglIndo(t.tanggal)}</span>
+                ${t.nama ? `<span>• <strong>${t.nama}</strong></span>` : ""}
+              </div>
+              <div class="tx-title">${t.keterangan || "-"}</div>
+            </div>
+            <div class="tx-right">
+              <span class="tx-nominal ${tagClass}">${sign} ${rupiah(t.nominal)}</span>
+              ${notaBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncBeranda() {
+      transaksi = bacaMemori();
+      document.getElementById("syncBadge").textContent = `Memori Lokal (${transaksi.length} data)`;
+      updateKPI();
+      renderJaket();
+      renderRiwayat();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) syncBeranda();
+    });
+
+    window.addEventListener("focus", syncBeranda);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncBeranda();
+    });
+
+    syncBeranda();
+  </script>
+</body>
+</html>
