@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Kas & Jaket — Storage Lokal</title>
+  <title>Admin Kas & Jaket — Panel Pengurus</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -34,6 +34,39 @@
       color: var(--ink);
       line-height: 1.45;
       padding-bottom: 64px;
+      overflow-x: hidden;
+    }
+
+    /* Animasi Login & Masuk Panel */
+    @keyframes shakePin {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes lockOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.96) translateY(-10px); }
+    }
+
+    @keyframes panelReveal {
+      0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .shake {
+      animation: shakePin 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .lock-leaving {
+      animation: lockOut 0.28s ease forwards;
+      pointer-events: none;
+    }
+
+    .panel-entering {
+      animation: panelReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Lock Screen */
@@ -47,12 +80,14 @@
 
     .lock-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: var(--cream-surface);
       border: 1px solid var(--cream-border);
-      border-radius: 20px;
-      padding: 28px 24px;
+      border-radius: 22px;
+      padding: 30px 24px;
       text-align: center;
+      box-shadow: 0 12px 30px rgba(35, 31, 26, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .lock-badge {
@@ -69,7 +104,7 @@
     }
 
     .lock-card h2 {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -92,7 +127,8 @@
       background: var(--cream-bg);
       color: var(--ink);
       outline: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .pin-input:focus {
@@ -105,7 +141,15 @@
       font-size: 0.8rem;
       font-weight: 700;
       min-height: 20px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ok-login-msg {
+      color: var(--ok-ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-height: 20px;
+      margin-bottom: 8px;
     }
 
     /* Topbar */
@@ -168,7 +212,6 @@
       padding: 0 20px;
     }
 
-    /* Mode Switcher */
     .mode-switch {
       display: inline-flex;
       flex-wrap: wrap;
@@ -196,7 +239,6 @@
       color: var(--cream-surface);
     }
 
-    /* Form Card */
     .card {
       background: var(--cream-surface);
       border: 1px solid var(--cream-border);
@@ -299,12 +341,16 @@
       padding: 13px 18px;
       border-radius: 12px;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.15s ease;
+      margin-top: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
     }
 
     .toast {
@@ -328,7 +374,6 @@
       color: var(--out-ink);
     }
 
-    /* Storage Meter & Actions */
     .storage-box {
       background: var(--cream-bg);
       border: 1px solid var(--cream-border);
@@ -397,7 +442,6 @@
       cursor: pointer;
     }
 
-    /* Recent Entries List */
     .recent-head {
       display: flex;
       justify-content: space-between;
@@ -495,15 +539,16 @@
 </head>
 <body>
 
-  <!-- Layar Kunci PIN Bendahara -->
+  <!-- Layar Login PIN Bendahara -->
   <div id="lockScreen" class="lock-screen">
-    <div class="lock-card">
+    <div id="lockCard" class="lock-card">
       <div class="lock-badge">Area Bendahara</div>
       <h2>Masuk Panel Kas</h2>
-      <p>Masukkan PIN pengurus untuk mencatat setoran jaket dan mengelola memori.</p>
+      <p>Masukkan PIN pengurus untuk mencatat setoran jaket (100k) dan menyinkronkan data.</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') unlockPanel()" />
       <div id="pinError" class="err-msg"></div>
-      <button class="btn-primary" onclick="unlockPanel()">Buka Panel Admin</button>
+      <div id="pinSuccess" class="ok-login-msg"></div>
+      <button type="button" class="btn-primary" id="btnLoginPin" onclick="unlockPanel()">Buka Panel Admin</button>
     </div>
   </div>
 
@@ -512,22 +557,22 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div>
-          <div class="eyebrow">Storage Lokal • Tanpa Google Apps Script</div>
-          <h1>Kelola Kas & Memori</h1>
+          <div class="eyebrow" id="connLabel">Mode Lokal (Siap Sambung Spreadsheet)</div>
+          <h1>Kelola Kas & Jaket</h1>
         </div>
         <div class="top-actions">
+          <button type="button" class="btn-ghost" onclick="refreshFromCloud()">Sync Sheet</button>
           <a href="index.html" class="btn-ghost">Lihat Halaman Anggota</a>
-          <button class="btn-ghost" onclick="lockPanel()">Kunci</button>
+          <button type="button" class="btn-ghost" onclick="lockPanel()">Kunci</button>
         </div>
       </div>
     </header>
 
     <main class="wrap">
-      <!-- Pilihan Mode -->
       <div class="mode-switch">
-        <button class="mode-btn active" id="btnModeSetor" onclick="setMode('setor')">Catat Setoran</button>
-        <button class="mode-btn" id="btnModeKeluar" onclick="setMode('keluar')">Catat Pengeluaran</button>
-        <button class="mode-btn" id="btnModeStorage" onclick="setMode('storage')">Storage / Memori</button>
+        <button type="button" class="mode-btn active" id="btnModeSetor" onclick="setMode('setor')">Catat Setoran</button>
+        <button type="button" class="mode-btn" id="btnModeKeluar" onclick="setMode('keluar')">Catat Pengeluaran</button>
+        <button type="button" class="mode-btn" id="btnModeStorage" onclick="setMode('storage')">Storage / Backup</button>
       </div>
 
       <!-- Form 1: Setoran Jaket Anak -->
@@ -575,7 +620,7 @@
           </div>
 
           <div class="field full">
-            <button type="submit" class="btn-primary">Simpan ke Memori</button>
+            <button type="submit" class="btn-primary">Simpan Setoran</button>
             <div id="toastSetor" class="toast"></div>
           </div>
         </div>
@@ -614,15 +659,15 @@
         </div>
       </form>
 
-      <!-- Panel 3: Manajemen Storage / Memori -->
+      <!-- Panel 3: Storage & Backup -->
       <section id="panelStorage" class="card" style="display: none;">
-        <div class="card-title">Storage & Backup Memori Browser</div>
-        <div class="card-sub">Data disimpan langsung di memori browser (localStorage) tanpa server atau Google Apps Script.</div>
+        <div class="card-title">Storage & Backup File (.json)</div>
+        <div class="card-sub">Kelola cadangan lokal di browser dan file JSON untuk arsip atau pindah perangkat.</div>
 
         <div class="storage-box">
           <div class="storage-top">
             <span id="storageCount">0 transaksi tersimpan</span>
-            <span id="storageSize">0 KB / ~5.120 KB</span>
+            <span id="storageSize">0 KB / 5.120 KB</span>
           </div>
           <div class="meter-track">
             <div class="meter-fill" id="storageBar" style="width: 0%;"></div>
@@ -634,7 +679,7 @@
           <button type="button" class="btn-sec" onclick="exportBackup()">Download Backup (.json)</button>
           <button type="button" class="btn-sec" onclick="document.getElementById('importFile').click()">Restore dari File (.json)</button>
           <input type="file" id="importFile" accept=".json,application/json" style="display: none;" onchange="importBackup(event)" />
-          <button type="button" class="btn-danger" onclick="resetStorage()">Kosongkan Memori</button>
+          <button type="button" class="btn-danger" onclick="resetStorage()">Kosongkan Data</button>
         </div>
         <div id="toastStorage" class="toast"></div>
       </section>
@@ -644,7 +689,7 @@
         <div class="recent-head">
           <div>
             <div class="card-title">Catatan Transaksi Terbaru</div>
-            <div class="card-sub" style="margin-bottom: 0;">Terhubung langsung ke halaman anggota di browser ini.</div>
+            <div class="card-sub" style="margin-bottom: 0;">Tersimpan di browser & dikirim ke Google Sheet bila SCRIPT_URL diisi.</div>
           </div>
         </div>
         <div class="entry-list" id="recentList"></div>
@@ -653,10 +698,14 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 1. KONFIGURASI PIN, TARGET & WEB APP GOOGLE APPS SCRIPT
+    // =========================================================================
     const PIN_PENGURUS = "0812";
     const TARGET_PER_ANAK = 100000;
     const STORAGE_KEY = "kas_jaket_transaksi_v1";
-    const MAX_STORAGE_KB = 5120; // Estimasi batas aman localStorage (~5 MB)
+    const MAX_STORAGE_KB = 5120;
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWOjcT9pGubkuTg8M8Q-H-6u6jl2RsOlEal-VBmfrErGvwEPaEJtipj2ll0fQL1elfAw/exec"; // Tempel URL Web App Apps Script (/exec) di sini
 
     const DATA_KELAS = {
       "9A": [
@@ -676,19 +725,14 @@
     };
 
     let transaksi = loadTransactions();
+    let isLoggingIn = false;
 
     function loadTransactions() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw !== null) return JSON.parse(raw);
       } catch (e) {}
-      const awal = [
-        { id: "tx-1", tanggal: "2026-12-02", jenis: "Pemasukan", nama: "Azam", kelas: "9A", keterangan: "DP Jaket — Azam (9A)", nominal: 100000, bukti: "" },
-        { id: "tx-2", tanggal: "2026-12-03", jenis: "Pemasukan", nama: "Aila", kelas: "9A", keterangan: "Cicilan 1 Jaket — Aila (9A)", nominal: 50000, bukti: "" },
-        { id: "tx-3", tanggal: "2026-12-05", jenis: "Pengeluaran", nama: "", kelas: "", keterangan: "Uang muka konveksi / sampel kain", nominal: 75000, bukti: "" }
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(awal));
-      return awal;
+      return [];
     }
 
     function saveTransactions() {
@@ -700,25 +744,93 @@
       return "Rp " + Number(n || 0).toLocaleString("id-ID");
     }
 
+    // Animasi Login PIN
     function unlockPanel() {
-      const val = document.getElementById("pinInput").value.trim();
+      if (isLoggingIn) return;
+      const input = document.getElementById("pinInput");
+      const card = document.getElementById("lockCard");
       const err = document.getElementById("pinError");
-      if (val === PIN_PENGURUS) {
+      const ok = document.getElementById("pinSuccess");
+      const btn = document.getElementById("btnLoginPin");
+
+      if (input.value.trim() === PIN_PENGURUS) {
+        isLoggingIn = true;
         err.textContent = "";
+        ok.textContent = "PIN benar — membuka panel...";
+        btn.disabled = true;
+
         sessionStorage.setItem("admin_unlocked", "1");
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("adminApp").style.display = "block";
-        initAdmin();
+        card.classList.add("lock-leaving");
+
+        setTimeout(() => {
+          document.getElementById("lockScreen").style.display = "none";
+          card.classList.remove("lock-leaving");
+          ok.textContent = "";
+          btn.disabled = false;
+          isLoggingIn = false;
+
+          const app = document.getElementById("adminApp");
+          app.style.display = "block";
+          app.classList.remove("panel-entering");
+          void app.offsetWidth;
+          app.classList.add("panel-entering");
+          initAdmin();
+        }, 280);
       } else {
+        ok.textContent = "";
         err.textContent = "PIN salah. Coba lagi.";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        input.focus();
       }
     }
 
     function lockPanel() {
       sessionStorage.removeItem("admin_unlocked");
       document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinSuccess").textContent = "";
       document.getElementById("adminApp").style.display = "none";
       document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    async function sendPost(payload) {
+      if (!SCRIPT_URL) return false;
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (e) {
+        console.error("Gagal kirim ke Apps Script:", e);
+        return false;
+      }
+    }
+
+    async function refreshFromCloud() {
+      if (!SCRIPT_URL) {
+        renderRecent();
+        updateMemberInfo();
+        return;
+      }
+      document.getElementById("connLabel").textContent = "Menarik data dari Spreadsheet...";
+      try {
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.transaksi)) {
+          transaksi = data.transaksi.reverse();
+          saveTransactions();
+          updateMemberInfo();
+          renderRecent();
+          document.getElementById("connLabel").textContent = "Terhubung ke Google Spreadsheet";
+        }
+      } catch (e) {
+        document.getElementById("connLabel").textContent = "Mode Lokal (Gagal fetch Sheet)";
+      }
     }
 
     function setMode(mode) {
@@ -738,12 +850,25 @@
       updateMemberInfo();
     }
 
-    function getTotalSetor(nama) {
-      const target = (nama || "").toLowerCase();
-      return transaksi
-        .filter(t => t.jenis === "Pemasukan" && ((t.nama || "").toLowerCase() === target || (t.keterangan || "").toLowerCase().includes(target)))
-        .reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
-    }
+   function cocokNamaPersis(tx, targetLower) {
+  if (tx.jenis !== "Pemasukan") return false;
+  const namaTx = (tx.nama || "").toLowerCase().trim();
+  if (namaTx) {
+    return namaTx === targetLower;
+  }
+  const ketTx = (tx.keterangan || "").toLowerCase();
+  const escaped = targetLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(`(^|[^a-z0-9_])${escaped}([^a-z0-9_]|$)`, "i");
+  return regex.test(ketTx);
+}
+
+function getTotalSetor(nama) {
+  const target = (nama || "").toLowerCase().trim();
+  if (!target) return 0;
+  return transaksi
+    .filter(t => cocokNamaPersis(t, target))
+    .reduce((sum, t) => sum + (Number(t.nominal) || 0), 0);
+}
 
     function updateMemberInfo() {
       const nama = document.getElementById("namaSelect").value;
@@ -774,7 +899,7 @@
       setTimeout(() => { el.className = "toast"; }, 3500);
     }
 
-    function submitSetoran(e) {
+    async function submitSetoran(e) {
       e.preventDefault();
       const kelas = document.getElementById("kelasSelect").value;
       const nama = document.getElementById("namaSelect").value;
@@ -785,8 +910,7 @@
       if (!nominal || nominal <= 0) return;
 
       const keterangan = catatan ? `${catatan} — ${nama} (${kelas})` : `Setoran Jaket — ${nama} (${kelas})`;
-
-      transaksi.unshift({
+      const item = {
         id: "tx-" + Date.now(),
         tanggal,
         jenis: "Pemasukan",
@@ -795,17 +919,20 @@
         keterangan,
         nominal,
         bukti: ""
-      });
+      };
 
+      transaksi.unshift(item);
       saveTransactions();
+      await sendPost(item);
+
       document.getElementById("nominalSetor").value = "";
       document.getElementById("catatanSetor").value = "";
       updateMemberInfo();
       renderRecent();
-      showToast("toastSetor", `Setoran ${rupiah(nominal)} untuk ${nama} (${kelas}) tersimpan di memori.`);
+      showToast("toastSetor", `Setoran ${rupiah(nominal)} untuk ${nama} (${kelas}) tersimpan.`);
     }
 
-    function submitPengeluaran(e) {
+    async function submitPengeluaran(e) {
       e.preventDefault();
       const nominal = Number(document.getElementById("nominalKeluar").value);
       const tanggal = document.getElementById("tanggalKeluar").value;
@@ -814,7 +941,7 @@
 
       if (!nominal || nominal <= 0 || !keterangan) return;
 
-      transaksi.unshift({
+      const item = {
         id: "tx-" + Date.now(),
         tanggal,
         jenis: "Pengeluaran",
@@ -823,19 +950,23 @@
         keterangan,
         nominal,
         bukti
-      });
+      };
 
+      transaksi.unshift(item);
       saveTransactions();
+      await sendPost(item);
+
       document.getElementById("nominalKeluar").value = "";
       document.getElementById("keteranganKeluar").value = "";
       document.getElementById("buktiKeluar").value = "";
       renderRecent();
-      showToast("toastKeluar", `Pengeluaran ${rupiah(nominal)} tersimpan di memori.`);
+      showToast("toastKeluar", `Pengeluaran ${rupiah(nominal)} berhasil dicatat.`);
     }
 
-    function deleteEntry(id) {
+    async function deleteEntry(id) {
       transaksi = transaksi.filter(t => t.id !== id);
       saveTransactions();
+      await sendPost({ action: "delete", id });
       updateMemberInfo();
       renderRecent();
     }
@@ -888,13 +1019,14 @@
       reader.readAsText(file);
     }
 
-    function resetStorage() {
-      if (!confirm("Yakin ingin mengosongkan semua data di memori browser?")) return;
+    async function resetStorage() {
+      if (!confirm("Yakin ingin mengosongkan semua data transaksi?")) return;
       transaksi = [];
       saveTransactions();
+      await sendPost({ action: "clear" });
       updateMemberInfo();
       renderRecent();
-      showToast("toastStorage", "Semua memori transaksi telah dikosongkan.", "err");
+      showToast("toastStorage", "Semua data transaksi telah dikosongkan.", "err");
     }
 
     function renderRecent() {
@@ -926,9 +1058,13 @@
       const today = new Date().toISOString().split("T")[0];
       document.getElementById("tanggalSetor").value = today;
       document.getElementById("tanggalKeluar").value = today;
+      document.getElementById("connLabel").textContent = SCRIPT_URL
+        ? "Terhubung ke Google Spreadsheet"
+        : "Mode Lokal (Isi SCRIPT_URL untuk real-time)";
       populateNames();
       updateStorageUI();
       renderRecent();
+      if (SCRIPT_URL) refreshFromCloud();
     }
 
     if (sessionStorage.getItem("admin_unlocked") === "1") {

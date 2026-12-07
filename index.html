@@ -37,7 +37,6 @@
       padding-bottom: 64px;
     }
 
-    /* Top Bar */
     .topbar {
       background: var(--cream-surface);
       border-bottom: 1px solid var(--cream-border);
@@ -114,7 +113,6 @@
       padding: 0 20px;
     }
 
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -155,7 +153,6 @@
       margin-top: 4px;
     }
 
-    /* Section Switcher */
     .nav-row {
       display: flex;
       justify-content: space-between;
@@ -243,7 +240,6 @@
       display: block;
     }
 
-    /* Member Cards Grid */
     .member-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -352,7 +348,6 @@
       background: var(--ok-ink);
     }
 
-    /* Transaction Feed */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -500,7 +495,7 @@
         <p class="subtitle">Pantau progres Rp 100.000 tiap anggota dan riwayat keluar-masuk dana.</p>
       </div>
       <div class="top-right">
-        <div class="sync-tag" id="syncBadge">Memori Lokal</div>
+        <div class="sync-tag" id="syncBadge">Memuat...</div>
         <a href="admin.html" class="admin-link">Panel Admin</a>
       </div>
     </div>
@@ -535,23 +530,23 @@
 
     <div class="nav-row">
       <div class="seg-tabs">
-        <button class="seg-btn active" onclick="switchView('jaket', this)">Progres Jaket (100k)</button>
-        <button class="seg-btn" onclick="switchView('riwayat', this)">Riwayat Transaksi</button>
+        <button type="button" class="seg-btn active" onclick="switchView('jaket', this)">Progres Jaket (100k)</button>
+        <button type="button" class="seg-btn" onclick="switchView('riwayat', this)">Riwayat Transaksi</button>
       </div>
 
       <div class="toolbar" id="jaketToolbar">
-        <button class="pill-btn active" onclick="setKelas('SEMUA', this)">Semua</button>
-        <button class="pill-btn" onclick="setKelas('9A', this)">9A</button>
-        <button class="pill-btn" onclick="setKelas('9B', this)">9B</button>
-        <button class="pill-btn" onclick="setStatus('LUNAS', this)">Lunas</button>
-        <button class="pill-btn" onclick="setStatus('BELUM', this)">Belum Lunas</button>
+        <button type="button" class="pill-btn active" onclick="setKelas('SEMUA', this)">Semua</button>
+        <button type="button" class="pill-btn" onclick="setKelas('9A', this)">9A</button>
+        <button type="button" class="pill-btn" onclick="setKelas('9B', this)">9B</button>
+        <button type="button" class="pill-btn" onclick="setStatus('LUNAS', this)">Lunas</button>
+        <button type="button" class="pill-btn" onclick="setStatus('BELUM', this)">Belum Lunas</button>
         <input type="text" id="searchJaket" class="search-box" placeholder="Cari nama..." oninput="renderJaket()" />
       </div>
 
       <div class="toolbar" id="riwayatToolbar" style="display: none;">
-        <button class="pill-btn active" onclick="setTxJenis('SEMUA', this)">Semua</button>
-        <button class="pill-btn" onclick="setTxJenis('Pemasukan', this)">Masuk</button>
-        <button class="pill-btn" onclick="setTxJenis('Pengeluaran', this)">Keluar</button>
+        <button type="button" class="pill-btn active" onclick="setTxJenis('SEMUA', this)">Semua</button>
+        <button type="button" class="pill-btn" onclick="setTxJenis('Pemasukan', this)">Masuk</button>
+        <button type="button" class="pill-btn" onclick="setTxJenis('Pengeluaran', this)">Keluar</button>
         <input type="text" id="searchTx" class="search-box" placeholder="Cari nama atau catatan..." oninput="renderRiwayat()" />
       </div>
     </div>
@@ -567,12 +562,13 @@
 
   <footer>
     <span>Target wajib per anggota: Rp 100.000 (jaket / DP jaket).</span>
-    <span>Data dibaca langsung dari memori lokal browser.</span>
+    <span>Data tersinkron dengan Spreadsheet pusat.</span>
   </footer>
 
   <script>
     const TARGET_PER_ANAK = 100000;
     const STORAGE_KEY = "kas_jaket_transaksi_v1";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWOjcT9pGubkuTg8M8Q-H-6u6jl2RsOlEal-VBmfrErGvwEPaEJtipj2ll0fQL1elfAw/exec"; // Tempel URL Web App Apps Script (/exec) yang sama dengan admin.html
 
     const ANGGOTA_9A = [
       "Fatiha", "Aila", "Azam", "Hafizh", "Afiq",
@@ -600,18 +596,12 @@
     let statusFilter = "SEMUA";
     let txFilter = "SEMUA";
 
-    function bacaMemori() {
+    function bacaCache() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw !== null) return JSON.parse(raw);
       } catch (e) {}
-      const awal = [
-        { id: "tx-1", tanggal: "2026-12-02", jenis: "Pemasukan", nama: "Azam", kelas: "9A", keterangan: "DP Jaket — Azam (9A)", nominal: 100000, bukti: "" },
-        { id: "tx-2", tanggal: "2026-12-03", jenis: "Pemasukan", nama: "Aila", kelas: "9A", keterangan: "Cicilan 1 Jaket — Aila (9A)", nominal: 50000, bukti: "" },
-        { id: "tx-3", tanggal: "2026-12-05", jenis: "Pengeluaran", nama: "", kelas: "", keterangan: "Uang muka konveksi / sampel kain", nominal: 75000, bukti: "" }
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(awal));
-      return awal;
+      return [];
     }
 
     function rupiah(n) {
@@ -661,17 +651,25 @@
       renderRiwayat();
     }
 
-    function hitungSetoranAnak(nama) {
-      const target = nama.toLowerCase();
-      return transaksi
-        .filter(t => {
-          if (t.jenis !== "Pemasukan") return false;
-          const n = (t.nama || "").toLowerCase().trim();
-          const k = (t.keterangan || "").toLowerCase();
-          return n === target || k.includes(target);
-        })
-        .reduce((acc, t) => acc + (Number(t.nominal) || 0), 0);
-    }
+    function cocokNamaPersis(tx, targetLower) {
+  if (tx.jenis !== "Pemasukan") return false;
+  const namaTx = (tx.nama || "").toLowerCase().trim();
+  if (namaTx) {
+    return namaTx === targetLower;
+  }
+  const ketTx = (tx.keterangan || "").toLowerCase();
+  const escaped = targetLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(`(^|[^a-z0-9_])${escaped}([^a-z0-9_]|$)`, "i");
+  return regex.test(ketTx);
+}
+
+function hitungSetoranAnak(nama) {
+  const target = (nama || "").toLowerCase().trim();
+  if (!target) return 0;
+  return transaksi
+    .filter(t => cocokNamaPersis(t, target))
+    .reduce((acc, t) => acc + (Number(t.nominal) || 0), 0);
+}
 
     function updateKPI() {
       let totalMasuk = 0;
@@ -816,17 +814,31 @@
       }).join("");
     }
 
-    function syncBeranda() {
-      transaksi = bacaMemori();
-      document.getElementById("syncBadge").textContent = `Memori Lokal (${transaksi.length} data)`;
+    function applyRender(labelText) {
+      document.getElementById("syncBadge").textContent = labelText;
       updateKPI();
       renderJaket();
       renderRiwayat();
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) syncBeranda();
-    });
+    async function syncBeranda() {
+      transaksi = bacaCache();
+      applyRender(SCRIPT_URL ? "Menyinkronkan..." : `Memori Lokal (${transaksi.length} data)`);
+
+      if (!SCRIPT_URL) return;
+
+      try {
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.transaksi)) {
+          transaksi = data.transaksi.reverse();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(transaksi));
+          applyRender("Live Spreadsheet");
+        }
+      } catch (e) {
+        applyRender(`Cache Lokal (${transaksi.length} data)`);
+      }
+    }
 
     window.addEventListener("focus", syncBeranda);
     document.addEventListener("visibilitychange", () => {
